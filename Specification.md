@@ -18,3 +18,7 @@ exists and make a few assumptions based on the type of environment (MAAS, Local,
 If no previous juju environment exists the installation should automatically create
 one defaulting to a Local/LXD installation. Could also provide a install type selection
 screen to allow the user to deploy to an existing MAAS.
+
+## Removing
+
+Removing a package should `juju destroy-service <packagename/servicename>`.
