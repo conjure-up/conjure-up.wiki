@@ -15,6 +15,9 @@ This package should be required in all apt-juju packages. In addition installing
 it directly will allow a user to `preconfigure` their installation preferences, etc
 through a global `/etc/apt-juju.conf` or the like.
 
+During an `apt-get install <package>` a `postinst` script should be executed and
+bring up the UI for additional configuration.
+
 ## UI
 
 The UI should process a list of questions pulled from the `config.yaml` of a charm.
