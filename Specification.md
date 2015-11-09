@@ -1,5 +1,16 @@
 The specification of an apt-juju package:
 
+## Package
+
+The package itself should:
+
+* Add the additional ppa's/repo to support downloading jujuified packages.
+* A requirement on juju, juju-local
+* A global configuration for tailoring installations methods
+  * Only do local installs (default)
+  * Automatically connects to maas with supplied credentials
+  * Any juju environment/user-setup configuration for enterprisey installations
+
 ## UI
 
 The UI should process a list of questions pulled from the `config.yaml` of a charm.
