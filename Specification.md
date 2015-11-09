@@ -34,6 +34,10 @@ If no previous juju environment exists the installation should automatically cre
 one defaulting to a Local/LXD installation. Could also provide a install type selection
 screen to allow the user to deploy to an existing MAAS.
 
+If bundles exist for the charm being installed provide additional install options to
+deploy those bundles. For example, `sudo apt-get install mysql` could have a bundle
+for High Availability so provide an option to deploy mysql in that specification.
+
 ## Removing
 
 Removing a package should `juju destroy-service <packagename/servicename>`.
