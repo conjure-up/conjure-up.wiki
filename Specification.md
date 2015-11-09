@@ -11,6 +11,10 @@ The package itself should:
   * Automatically connects to maas with supplied credentials
   * Any juju environment/user-setup configuration for enterprisey installations
 
+This package should be required in all apt-juju packages. In addition installing
+it directly will allow a user to `preconfigure` their installation preferences, etc
+through a global `/etc/apt-juju.conf` or the like.
+
 ## UI
 
 The UI should process a list of questions pulled from the `config.yaml` of a charm.
