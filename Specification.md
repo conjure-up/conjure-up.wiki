@@ -41,6 +41,12 @@ If bundles exist for the charm being installed provide additional install option
 deploy those bundles. For example, `sudo apt-get install mysql` could have a bundle
 for High Availability so provide an option to deploy mysql in that specification.
 
+### Dependency checking
+
+If a package is installed that can make use of a relation that exists within a Juju environment, prompt user if they would like to make use of that relation.
+
+For example, I installed mysql and now I'm installing ghost, we check to see that mysql is available and can be related to ghost at that point we prompt user for relation confirmation.
+
 ## Removing
 
 Removing a package should `juju destroy-service <packagename/servicename>`.
