@@ -5,39 +5,25 @@ Configuration specification
 Options are parsed from a `toml` file in the form of:
 
 ```toml
-[option_name]
-type = "string"
-caption = "Add a option_name item"
-description = "This option enables you to fly to the moon"
+[config]
+# Define options that can be configured during install
+# along with setting a default recommended option
 
-[option_masked]
-type = "password"
-caption = "Enter your password"
-description = "Enter your charm password"
-required = true
+# Example, mysql, has options such as bind-address and
+# backup_retention_count, make these editable and include
+# dataset-size as is and make editable.
 
-[option_select]
-type = "select"
-caption = "Choose your path"
-description = "Choose the path for the service"
-options = ["path a", "path b", "path c"]
+# Define what config options can be modified, these will use
+# the existing config's defaults
+"editable"               = ["bind-address", "backup_retention", "dataset-size"]
+
+# User can change from default 0.0.0.0, we place our own
+# recommendation here as well
+"bind-address"           = "172.16.0.4"
+
+# Change the backup retention from default of 7 to our
+# recommended 5, also configurable at install.
+"backup_retention_count" = 5
 ```
 
-# Types
-
-* string - basic string input
-* password - masked string input
-* int - number
-* bool - checkbox for boolean
-* select - radio box for selection (choices)
-* required - makes option required
-
-# Additional metadata
-
-* caption - Short item description
-* description - Long summary
-
-# Keys
-
-The `toml` section keys in [**option_name**] will be used to identify
-each section being parsed. Make those unique.
+We will be utilizing the charmstore API for gather additional config properties like Type and Description to autogenerate the input boxes during install. See here https://api.jujucharms.com/v4/mysql/meta/charm-config for more info on the charm config output.
