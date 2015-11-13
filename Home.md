@@ -1,1 +1,1 @@
-Welcome to the apt-juju wiki!
+Welcome to the conjure wiki!
