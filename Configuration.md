@@ -5,7 +5,20 @@ Configuration specification
 Options are parsed from a `toml` file in the form of:
 
 ```toml
-[config]
+# -*- mode:toml; -*-
+
+"charm"                  = "mysql"
+
+# Define what config options can be modified, these will use
+# the existing config's defaults
+"allowed_fields"         = ["bind-address",
+                            "backup_retention_count",
+                            "dataset-size"]
+
+# Ubuntu series this package will support
+"series" = ["trusty", "xenial"]
+
+[fields]
 # Define options that can be configured during install
 # along with setting a default recommended option
 
@@ -13,9 +26,6 @@ Options are parsed from a `toml` file in the form of:
 # backup_retention_count, make these editable and include
 # dataset-size as is and make editable.
 
-# Define what config options can be modified, these will use
-# the existing config's defaults
-"editable"               = ["bind-address", "backup_retention", "dataset-size"]
 
 # User can change from default 0.0.0.0, we place our own
 # recommendation here as well
