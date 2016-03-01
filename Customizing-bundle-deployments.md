@@ -10,7 +10,7 @@ $ bigdata-scaffold <project-directory>
 creating project scaffold for each bundle.
 
 <project-dir>/
-   - apache-hadoop(bundle)
+   - openstack-base(bundle)
       - nova-compute
         ./charm-options.yaml
         ./pre.sh
