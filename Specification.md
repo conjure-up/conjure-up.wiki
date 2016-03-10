@@ -2,28 +2,93 @@ The specification of an apt-juju package:
 
 ## Package
 
+### Directory layout
+
+```
+.
+├── bigdata-install
+├── bigdata-scaffold
+├── config.json
+├── debian
+│   ├── bigdata.install
+│   ├── changelog
+│   ├── compat
+│   ├── control
+│   ├── copyright
+│   ├── docs
+│   ├── postinst
+│   ├── rules
+│   └── source
+│       └── format
+├── metadata.json
+└── README.md
+```
+
 The package itself should:
 
-* Add the additional ppa's/repo to support downloading jujuified packages.
-* A requirement on juju, juju-local
-* A global configuration for tailoring installations methods
-  * Only do local installs (default)
-  * Automatically connects to maas with supplied credentials
-  * Any juju environment/user-setup configuration for enterprisey installations
+* Only require `conjure` as a dependency
+* Contain a `config.json` which outlines which bundles are available:
 
-This package should be required in all apt-juju packages. In addition installing
-it directly will allow a user to `preconfigure` their installation preferences, etc
-through a global `/etc/apt-juju.conf` or the like.
+```json
+{
+    "name": "bigdata",
+    "version": "1.0.0",
+    "summary": "Juju solutions for Big Data",
+    "excerpt": "Choose your big data solution for the most streamlined approach to utilizing these tools to further bolster your business.",
+    "maintainer": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>",
+    "bundles": [{
+        "key": "apache-core-batch-processing",
+        "name": "Apache MapReduce",
+        "summary": "MapReduce is a software framework for easily writing applications which process vast amounts of data in-parallel on large clusters of machines."
+    }, {
+        "key": "apache-hadoop-spark",
+        "name": "Apache Spark",
+        "summary": "Extend the core MapReduce model to include the Apache Spark execution engine and take advantage of a fast general engine for large-scale data processing."
+    }, {
+        "key": "realtime-syslog-analytics",
+        "name": "Apache Flume/Spark/Zeppelin",
+        "summary": "An end-to-end Big Data solution that enables ingestion, processing, and visualization of log data"
+    }, {
+        "key": "apache-hadoop-spark-zeppelin",
+        "name": "Apache Spark Streaming",
+        "summary": "Leverage Spark's built-in ingestion support for twitter, local data and more."
+    }, {
+        "key": "apache-analytics-pig",
+        "name": "Data analytics with Apache Pig Latin",
+        "summary": "Use Pig Latin to run analytics on your data by connecting Pig to Hadoop Core."
+    }, {
+        "key": "apache-analytics-sql",
+        "name": "Data analytics with SQL-like",
+        "summary": "Connect Hive to Hadoop Core for SQL-like data analysis with a MySQL data warehouse."
+    }],
+    "bin":  "bigdata-install"
+}
+```
+* Contain a `metadata.json` which outlines what bundles/services are allowed to be deployed to specific container types:
 
-During an `apt-get install <package>` a `postinst` script should be executed and
-bring up the UI for additional configuration.
+```json
+{
+  "hdp-core-batch-processing": {
+    "compute-node": {
+      "allowed_assignment_types": ["BareMetal", "KVM"]
+    },
+    "hdphive": {
+      "allowed_assignment_types": ["KVM", "LXC"]
+    }
+  },
+  "data-analytics-with-sql-like": {
+    "compute-node": {
+      "allowed_assignment_types": ["BareMetal"]
+    }
+  }
+}
+```
+
+During an `apt-get install <package>` a message should be displayed explaining how to continue the installation.
 
 ## UI
 
-The UI should process a list of questions pulled from the `config.yaml` of a charm.
-
-Utilizing `config.yaml` from a charm we then decide on which configuration options
-make sense to be edited and what our recommended setting would be initially.
+Will present a list of bundles to deploy, allow you to choose existing Juju controllers or create new ones and deploy the bundle. Also support for machine placement can be accessed if deploying to a MAAS cloud.
 
 ## Install
 
