@@ -32,15 +32,21 @@
         "key": "apache-analytics-sql",
         "name": "Data analytics with SQL-like",
         "summary": "Connect Hive to Hadoop Core for SQL-like data analysis with a MySQL data warehouse.",
-        "whitelist": ["maas"]
+        "whitelist": ["maas"],
+        "recommendedCharms": [
+            "glance-simplestreams-sync
+        ]
     }],
-    "bin":  "bigdata-install",
-    "recommendedCharms": [
-        "glance-simplestreams-sync
-    ]
+    "bin":  "bigdata-install"
 }
 ```
 
 * `name, version, summary, excerpt, maintainer` are pretty self explanatory
 * `bundles`: A list of key/value items describing what bundles are available for the installed package.
-** `key`: **required** This references the key name of the bundle usually found at the end of the charmstore URL
+  * `key`: **required** This references the key name of the bundle usually found at the end of the charmstore URL
+  * `name`: **required** Friendly name to display in selection view
+  * `summary`: **required** Short summary of what the bundle does
+  * `blacklist`: **optional** A list of providers to blacklist, if defined it will show all providers but those specified here.
+  * `whitelist`: **optional** Opposite of `blacklist` if defined will only show these providers and hide the others.
+  * `recommendedCharms`: **optional** A list of of recommended charms that would be useful for the bundle.
+* `bin`: Mostly used in packaging the application for telling conjure what script to execute.
