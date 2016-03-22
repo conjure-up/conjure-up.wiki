@@ -55,13 +55,18 @@ The package itself should:
     }, {
         "key": "apache-analytics-pig",
         "name": "Data analytics with Apache Pig Latin",
-        "summary": "Use Pig Latin to run analytics on your data by connecting Pig to Hadoop Core."
+        "summary": "Use Pig Latin to run analytics on your data by connecting Pig to Hadoop Core.",
+        "blacklist": ["maas"]
     }, {
         "key": "apache-analytics-sql",
         "name": "Data analytics with SQL-like",
-        "summary": "Connect Hive to Hadoop Core for SQL-like data analysis with a MySQL data warehouse."
+        "summary": "Connect Hive to Hadoop Core for SQL-like data analysis with a MySQL data warehouse.",
+        "whitelist": ["maas"]
     }],
-    "bin":  "bigdata-install"
+    "bin":  "bigdata-install",
+    "recommendedCharms": [
+        "glance-simplestreams-sync
+    ]
 }
 ```
 * Contain a `metadata.json` which outlines what bundles/services are allowed to be deployed to specific container types:
