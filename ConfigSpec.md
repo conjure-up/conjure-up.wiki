@@ -34,7 +34,7 @@
         "summary": "Connect Hive to Hadoop Core for SQL-like data analysis with a MySQL data warehouse.",
         "whitelist": ["maas"],
         "recommendedCharms": [
-            "glance-simplestreams-sync
+            "glance-simplestreams-sync"
         ]
     }],
     "bin":  "bigdata-install"
