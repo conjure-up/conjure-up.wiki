@@ -16,3 +16,21 @@ Here's what we need to add to bundles:
     - A set of post-processing scripts that are listed in the metadata file. We'll have a separate script per step, to avoid complicating the scripts. They'll each be run just once, after the user hits the appropriate button.
     - A final info-gathering script that returns a JSON/YAML object to the conjure-up UI that has a list of info the user needs to get started, like the IP for their new web dashboard and a user/pass.
     - A further set of action scripts like the post-processing steps, only these are optional things you might do after everything's set up, like maybe running a benchmark via a juju action.
+
+## Metadata example
+
+```yaml
+cloud_whitelist: ['aws', 'azure']
+container_types:
+  nova-compute: ['KVM', 'BareMetal']
+
+required_script_steps:
+  - {'description': "Add an image to Glance",
+     'script': scripts/add-image.sh}
+  - {'description': "Add a user",
+     'script': scripts/add-user.sh}
+
+optional_actions:
+  - {'description': "Run tempest to benchmark your new cloud",
+     'script': scripts/run-tempest.sh}
+```
