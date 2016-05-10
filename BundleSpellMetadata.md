@@ -29,11 +29,14 @@ container_types:
 required_script_steps:
   - {'description': "Start image syncing in the Glance charm",
      'shortcmd': "juju run-action glance/0 start-image-sync",  # NOTE: see above for description of 'shortcmd' 
-     'script': scripts/add-image.sh}
+     'script': scripts/add-image.sh,
+     'event': 'post-deploy'}
   - {'description': "Add a user",
-     'script': scripts/add-user.sh}
+     'script': scripts/add-user.sh,
+     'event': 'pre-deploy'}
 
 optional_actions:
   - {'description': "Run tempest to benchmark your new cloud",
-     'script': scripts/run-tempest.sh}
+     'script': scripts/run-tempest.sh,
+     'event': 'post-deploy'}
 ```
