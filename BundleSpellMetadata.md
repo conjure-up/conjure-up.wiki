@@ -21,22 +21,22 @@ Here's what we need to add to bundles:
 
 ## Metadata example
 
-```yaml
-cloud_whitelist: ['aws', 'azure']
-container_types:
-  nova-compute: ['KVM', 'BareMetal']
+```toml
+cloud_whitelist = ['aws', 'azure']
 
-required_script_steps:
-  - {'description': "Start image syncing in the Glance charm",
-     'shortcmd': "juju run-action glance/0 start-image-sync",  # NOTE: see above for description of 'shortcmd' 
-     'script': scripts/add-image.sh,
-     'event': 'post-deploy'}
-  - {'description': "Add a user",
-     'script': scripts/add-user.sh,
-     'event': 'pre-deploy'}
+[container_types]
+nova-compute = ['KVM', 'BareMetal']
 
-optional_actions:
-  - {'description': "Run tempest to benchmark your new cloud",
-     'script': scripts/run-tempest.sh,
-     'event': 'post-deploy'}
+[[required_steps]]
+description = "Start image syncing in the Glance charm"
+shortcmd = "juju run-action glance/0 start-image-sync"  # NOTE: see above for description of 'shortcmd' 
+script = "scripts/add-image.sh"
+
+[[required_steps]]
+description = "Add a user"
+script = "scripts/add-user.sh"
+
+[[optional_actions]]
+description = "Run tempest to benchmark your new cloud"
+script = "scripts/run-tempest.sh"
 ```
