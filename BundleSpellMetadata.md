@@ -1,0 +1,18 @@
+# Summary
+
+Juju Bundles in the charm store are directories stored as .zip files.
+
+The bundle's charm store metadata will need to mark it as being conjure-up enabled, so that conjure-up can search for bundles that are available.
+
+Since bundles are just a .zip, we will add a directory to a charm store bundle to make it 'Conjure-up enabled'.
+
+Here's what we need to add to bundles:
+
+1. A list of which cloud types will work / are tested with the bundle (ie, don't deploy openstack on AWS, or the openstack-lxd bundle is only supported on a LXD controller.)
+2. Metadata for each service showing what container type (lxc/lxd/kvm/baremetal) are allowed.
+3. Scripts and metadata about them
+    - A script that will run periodically after the last commands to deploy and set relations are done, and return whether or not the services are ready to run the post-processing scripts. (This could check responses of API endpoints, for instance.) This script should not make changes.
+    - A metadata file that describes a set of steps that the user will want to review and fire off one at a time, as they learn about the setup process. Ideally these are actions on the charms, but may be some shell script. e.g., adding an image to glance or setting up a user for a web dashboard.)
+    - A set of post-processing scripts that are listed in the metadata file. We'll have a separate script per step, to avoid complicating the scripts. They'll each be run just once, after the user hits the appropriate button.
+    - A final info-gathering script that returns a JSON/YAML object to the conjure-up UI that has a list of info the user needs to get started, like the IP for their new web dashboard and a user/pass.
+    - A further set of action scripts like the post-processing steps, only these are optional things you might do after everything's set up, like maybe running a benchmark via a juju action.
