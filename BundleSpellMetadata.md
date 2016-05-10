@@ -12,7 +12,9 @@ Here's what we need to add to bundles:
 2. Metadata for each service showing what container type (lxc/lxd/kvm/baremetal) are allowed.
 3. Scripts and metadata about them
     - A script that will run periodically after the last commands to deploy and set relations are done, and return whether or not the services are ready to run the post-processing scripts. (This could check responses of API endpoints, for instance.) This script should not make changes.
-    - A metadata file that describes a set of steps that the user will want to review and fire off one at a time, as they learn about the setup process. Ideally these are actions on the charms, but may be some shell script. e.g., adding an image to glance or setting up a user for a web dashboard.)
+    - A metadata file that describes a set of steps that the user will want to review and fire off one at a time, as they learn about the setup process.
+        
+        Ideally these are actions on the charms, but may be some shell script. e.g., adding an image to glance or setting up a user for a web dashboard.) The script metadata may have a key 'shortcmd' - shortcmd is displayed to the user to show what they could type on their own. The script may have a few other lines to do error handling, etc, but if it has lots of logic, we shouldn't include 'shortcmd' and just explain what's going on in the description. If we need to cram a lot into the script, maybe we should file a bug to create the appropriate charm action.
     - A set of post-processing scripts that are listed in the metadata file. We'll have a separate script per step, to avoid complicating the scripts. They'll each be run just once, after the user hits the appropriate button.
     - A final info-gathering script that returns a JSON/YAML object to the conjure-up UI that has a list of info the user needs to get started, like the IP for their new web dashboard and a user/pass.
     - A further set of action scripts like the post-processing steps, only these are optional things you might do after everything's set up, like maybe running a benchmark via a juju action.
@@ -26,7 +28,7 @@ container_types:
 
 required_script_steps:
   - {'description': "Start image syncing in the Glance charm",
-     'shortcmd': "juju run-action glance/0 start-image-sync",
+     'shortcmd': "juju run-action glance/0 start-image-sync",  # NOTE: see above for description of 'shortcmd' 
      'script': scripts/add-image.sh}
   - {'description': "Add a user",
      'script': scripts/add-user.sh}
