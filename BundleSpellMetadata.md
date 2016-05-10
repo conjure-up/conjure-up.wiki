@@ -25,7 +25,8 @@ container_types:
   nova-compute: ['KVM', 'BareMetal']
 
 required_script_steps:
-  - {'description': "Add an image to Glance",
+  - {'description': "Start image syncing in the Glance charm",
+     'shortcmd': "juju run-action glance/0 start-image-sync",
      'script': scripts/add-image.sh}
   - {'description': "Add a user",
      'script': scripts/add-user.sh}
