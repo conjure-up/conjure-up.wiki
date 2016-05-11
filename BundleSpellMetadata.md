@@ -22,6 +22,7 @@ Here's what we need to add to bundles:
     - A set of post-processing scripts that are listed in the metadata file. We'll have a separate script per step, to avoid complicating the scripts. They'll each be run just once, after the user hits the appropriate button.
     - A final info-gathering script that returns a JSON/YAML object to the conjure-up UI that has a list of info the user needs to get started, like the IP for their new web dashboard and a user/pass.
     - A further set of action scripts like the post-processing steps, only these are optional things you might do after everything's set up, like maybe running a benchmark via a juju action.
+      - These will also support user input via defined extra fields that send their value along to the script in environment variables. See the examples below, where the 'key' field is the name of the resulting environment variable.
 
 ## Metadata example
 
