@@ -44,16 +44,19 @@ Here's what we need to add to bundles:
   }],
   "optional_actions": [{
     "description": "Run tempest to benchmark your new cloud",
-    "script": "scripts/run-tempest.sh"
+    "script": "scripts/run-tempest.sh",
+    "additional_input": [{
+      "label": "Number of iterations", "key": "N_ITER", "type": "int", "default": 1
+    }]
   },
   {
     "description": "Add a user",
     "script": "scripts/add-user.sh",
     "additional_input": [{
-      "label": "Username", "key": "USERNAME", "type": "text"
+      "label": "Username", "key": "USERNAME", "type": "text", "default": "ubuntu"
     },
     {
-      "label": "Password", "key": "PASSWORD", "type": password"
+      "label": "Password", "key": "PASSWORD", "type": "password"
     }]
 }
 ```
