@@ -29,15 +29,15 @@ Here's what we need to add to bundles:
       endpoints, for instance.) This script should not make changes.
     - A metadata file that describes a set of steps that the user will want to
       review and fire off one at a time, as they learn about the setup process.
-        Ideally these are actions on the charms, but may be some shell script.
-        e.g., adding an image to glance or setting up a user for a web
-        dashboard.) The script metadata may have a key 'shortcmd' - shortcmd is
-        displayed to the user to show what they could type on their own. The
-        script may have a few other lines to do error handling, etc, but if it
-        has lots of logic, we shouldn't include 'shortcmd' and just explain
-        what's going on in the description. If we need to cram a lot into the
-        script, maybe we should file a bug to create the appropriate charm
-        action.
+        - Ideally these are actions on the charms, but may be some shell script.
+          e.g., adding an image to glance or setting up a user for a web
+          dashboard.) The script metadata may have a key 'shortcmd' - shortcmd is
+          displayed to the user to show what they could type on their own. The
+          script may have a few other lines to do error handling, etc, but if it
+          has lots of logic, we shouldn't include 'shortcmd' and just explain
+          what's going on in the description. If we need to cram a lot into the
+          script, maybe we should file a bug to create the appropriate charm
+          action.
     - A set of post-processing scripts that are listed in the metadata file.
       We'll have a separate script per step, to avoid complicating the scripts.
       They'll each be run just once, after the user hits the appropriate button.
