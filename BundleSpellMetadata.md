@@ -45,6 +45,15 @@ Here's what we need to add to bundles:
   "optional_actions": [{
     "description": "Run tempest to benchmark your new cloud",
     "script": "scripts/run-tempest.sh"
-  }]
+  },
+  {
+    "description": "Add a user",
+    "script": "scripts/add-user.sh",
+    "additional_input": [{
+      "label": "Username", "key": "USERNAME", "type": "text"
+    },
+    {
+      "label": "Password", "key": "PASSWORD", "type": password"
+    }]
 }
 ```
