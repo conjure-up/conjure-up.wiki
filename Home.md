@@ -10,8 +10,9 @@ https://bugs.launchpad.net/juju-core/+bugs?field.tag=conjure
 
 # Conjure-up spells as bundle metadata
 
-We plan to support 'conjure-enabled' Juju bundles on the Charm Store.
-This will involve adding a directory with conjure metadata to the bundle pushed to the charm store.
+We plan to support 'conjure-enabled' Juju bundles on the Charm Store, github, bitbucket, and locally.
+
+This will involve adding a directory with conjure metadata to the bundle pushed to the charm store or VCS.
 
 Look, here's a page for the design of that metadata: [[BundleSpellMetadata]]
 
@@ -26,12 +27,19 @@ This looks in `/usr/share/openstack/` for a spell directory, which will have bee
 
 ### non-packaged spell names and search terms
 
-`conjure-up medium-data`
+If the argument isn't recognized as a curated package, it will be turned into a search that polls the different remote locations starting with VCS and ending with Charmstore search.
 
-If the argument isn't recognized as a curated package, it will be turned into a charm store search.
+For example, to make use of a Github hosted spell:
+
+`conjure-up ubuntu-solutions-engineering/kubernetes`
+
+To use the charmstore, use a bundle key directly or a keyword such as **deep-learning**:
+
+`conjure-up apache-core-batch-processing`
+
 The search will find all bundles that are marked in their metadata as being conjure-up-enabled, and that also have the 'medium-data' spell name in their metadata -- this is not tags, it'll be a conjure-up specific set of fields in the charm store extra-info metadata.
 
-Every conjure-up-enabled bundle that has `spell-name=medium-data` will be displayed in the UI as 'variants' of the `medium-data spell`. There will be no explicit charm store entity called `medium-data`.
+Every conjure-up-enabled bundle that has `spell-name=deep-learning` will be displayed in the UI as 'variants' of the `deep-learning spell`. There will be no explicit charm store entity called `deep-learning`.
 
 ### specific bundles using charm store IDs or arbitrary zip files
 
