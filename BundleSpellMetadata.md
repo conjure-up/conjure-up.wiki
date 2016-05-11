@@ -6,7 +6,7 @@ The bundle's charm store metadata will need to mark it as being conjure-up enabl
 
 Since bundles are just a .zip, we will add a directory to a charm store bundle to make it 'Conjure-up enabled'.
 
-The directory and metadata filename should be in the format of **spell-or-bundle-name/craft/metadata.toml**
+The directory and metadata filename should be in the format of **spell-or-bundle-name/craft/metadata.json**
 
 **craft/** is the required subdirectory inside the Charmstore's bundle.zip or from a remote VCS like Github. See https://github.com/Ubuntu-Solutions-Engineering/kubernetes as an example
 
@@ -25,22 +25,26 @@ Here's what we need to add to bundles:
 
 ## Metadata example
 
-```toml
-cloud_whitelist = ['aws', 'azure']
-
-[container_types]
-nova-compute = ['KVM', 'BareMetal']
-
-[[required_steps]]
-description = "Start image syncing in the Glance charm"
-shortcmd = "juju run-action glance/0 start-image-sync"  # NOTE: see above for description of 'shortcmd' 
-script = "scripts/add-image.sh"
-
-[[required_steps]]
-description = "Add a user"
-script = "scripts/add-user.sh"
-
-[[optional_actions]]
-description = "Run tempest to benchmark your new cloud"
-script = "scripts/run-tempest.sh"
+```json
+{
+  "cloud_whitelist": [
+    "aws",
+    "azure"
+  ],
+  "container_types": {
+    "nova-compute": [
+      "KVM",
+      "BareMetal"
+    ]
+  },
+  "[required_steps": {
+    "description": "Add a user",
+    "shortcmd": "juju run-action glance/0 start-image-sync",
+    "script": "scripts/add-user.sh"
+  },
+  "[optional_actions": {
+    "description": "Run tempest to benchmark your new cloud",
+    "script": "scripts/run-tempest.sh"
+  }
+}
 ```
