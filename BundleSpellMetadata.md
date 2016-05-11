@@ -37,14 +37,14 @@ Here's what we need to add to bundles:
       "BareMetal"
     ]
   },
-  "[required_steps": {
+  "required_steps": [{
     "description": "Add a user",
     "shortcmd": "juju run-action glance/0 start-image-sync",
     "script": "scripts/add-user.sh"
-  },
-  "[optional_actions": {
+  }],
+  "optional_actions": [{
     "description": "Run tempest to benchmark your new cloud",
     "script": "scripts/run-tempest.sh"
-  }
+  }]
 }
 ```
