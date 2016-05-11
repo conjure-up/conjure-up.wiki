@@ -6,7 +6,7 @@ The bundle's charm store metadata will need to mark it as being conjure-up enabl
 
 Since bundles are just a .zip, we will add a directory to a charm store bundle to make it 'Conjure-up enabled'.
 
-The directory and metadata filename should be in the format of **spell-or-bundle-name/craft/metadata.json**
+The directory and metadata filename should be in the format of **spell-or-bundle-name/conjure/metadata.json**
 
 **craft/** is the required subdirectory inside the Charmstore's bundle.zip or from a remote VCS like Github. See https://github.com/Ubuntu-Solutions-Engineering/kubernetes as an example
 
