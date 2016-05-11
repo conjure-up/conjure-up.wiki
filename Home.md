@@ -37,7 +37,11 @@ To use the charmstore, use a bundle key directly or a keyword such as **deep-lea
 
 `conjure-up apache-core-batch-processing`
 
-The search will find all bundles that are marked in their metadata as being conjure-up-enabled, and that also have the 'medium-data' spell name in their metadata -- this is not tags, it'll be a conjure-up specific set of fields in the charm store extra-info metadata.
+or
+
+`conjure-up deep-learning`
+
+The search will find all bundles that are marked in their metadata as being conjure-up-enabled, and that also have the 'deep-learning' spell name in their metadata -- this is not tags, it'll be a conjure-up specific set of fields in the charm store extra-info metadata.
 
 Every conjure-up-enabled bundle that has `spell-name=deep-learning` will be displayed in the UI as 'variants' of the `deep-learning spell`. There will be no explicit charm store entity called `deep-learning`.
 
