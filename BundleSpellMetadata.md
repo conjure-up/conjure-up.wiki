@@ -77,6 +77,9 @@ Here's what we need to add to bundles:
 {
     "spell-name": "tensorflow",
     "version": 1,
+    "cloud_blacklist": [
+        "maas"
+    ],
     "cloud_whitelist": [
         "aws",
         "azure"
