@@ -7,9 +7,8 @@ The first is a spell composed of a single bundle and it's related metadata
 stored as .zip files. These can be hosted on GitHub, BitBucket, or from a
 remote web server where you have a direct link to the spell.
 
-The spell's metadata can either point to a single bundle located in the
-charmstore or reference a local bundle stored as a file in the spell as
-**conjure/bundle.yaml**.
+The spell will contain e a local bundle stored as a file in the spell as
+**bundle.yaml**. This is the same convention used in the charmstore publishing.
 
 # Second Style
 The second are Juju Bundles in the charm store are directories stored as .zip
@@ -24,7 +23,7 @@ to make it 'Conjure-up enabled'.
 No matter the style of the spell they both follow the same directory conventions.
 For example, the charmstore bundle format will usually carry several files in its
 toplevel directory but will also contain a **conjure** sub-directory. A single spell
-style will normally contain a **README.md** in the toplevel directory and everything
+style will normally contain a **README.md** and **bundle.yaml** in the toplevel directory and everything
 else inside its own **conjure** sub-directory.
 
 To reiterate, **conjure/** is the required subdirectory inside the Charmstore's
@@ -33,19 +32,16 @@ bundle.zip or from a remote VCS like Github.
 All spells are required to have a **conjure/metadata.json** file that describes
 the spell.
 
-See https://github.com/Ubuntu-Solutions-Engineering/kubernetes as an example.
+See https://github.com/battlemidget/bundle-observable-kubernetes as an example.
 
 Here's what we need to add to bundles:
 
 1. A list of which cloud types will work / are tested with the bundle (ie, don't
    deploy openstack on AWS, or the openstack-lxd bundle is only supported on a
    LXD controller.)
-2. If the style of the spell is for single bundle use the metadata should contain
-   a link to the charmstore bundle or the local path to the bundle.yaml included
-   in the spell.
-3. Metadata for each service showing what container type (lxc/lxd/kvm/baremetal)
+2. Metadata for each service showing what container type (lxc/lxd/kvm/baremetal)
    are allowed.
-4. Scripts and metadata about them
+3. Scripts and metadata about them
     - A script that will run periodically after the last commands to deploy and
       set relations are done, and return whether or not the services are ready
       to run the post-processing scripts. (This could check responses of API
