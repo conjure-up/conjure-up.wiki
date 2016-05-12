@@ -1,6 +1,19 @@
 # Summary
 
-Juju Bundles in the charm store are directories stored as .zip files.
+There are 2 styles of spells that can be used within conjure-up.
+
+# First Style
+The first is a spell composed of a single bundle and it's related metadata
+stored as .zip files. These can be hosted on GitHub, BitBucket, or from a
+remote web server where you have a direct link to the spell.
+
+The spell's metadata can either point to a single bundle located in the
+charmstore or reference a local bundle stored as a file in the spell as
+**conjure/bundle.yaml**.
+
+# Second Style
+The second are Juju Bundles in the charm store are directories stored as .zip
+files.
 
 The bundle's charm store metadata will need to mark it as being conjure-up
 enabled, so that conjure-up can search for bundles that are available.
@@ -8,21 +21,31 @@ enabled, so that conjure-up can search for bundles that are available.
 Since bundles are just a .zip, we will add a directory to a charm store bundle
 to make it 'Conjure-up enabled'.
 
-The directory and metadata filename should be in the format of
-**spell-or-bundle-name/conjure/metadata.json**
+No matter the style of the spell they both follow the same directory conventions.
+For example, the charmstore bundle format will usually carry several files in its
+toplevel directory but will also contain a **conjure** sub-directory. A single spell
+style will normally contain a **README.md** in the toplevel directory and everything
+else inside its own **conjure** sub-directory.
 
-**conjure/** is the required subdirectory inside the Charmstore's bundle.zip or
-from a remote VCS like Github. See
-https://github.com/Ubuntu-Solutions-Engineering/kubernetes as an example
+To reiterate, **conjure/** is the required subdirectory inside the Charmstore's
+bundle.zip or from a remote VCS like Github.
+
+All spells are required to have a **conjure/metadata.json** file that describes
+the spell.
+
+See https://github.com/Ubuntu-Solutions-Engineering/kubernetes as an example.
 
 Here's what we need to add to bundles:
 
 1. A list of which cloud types will work / are tested with the bundle (ie, don't
    deploy openstack on AWS, or the openstack-lxd bundle is only supported on a
    LXD controller.)
-2. Metadata for each service showing what container type (lxc/lxd/kvm/baremetal)
+2. If the style of the spell is for single bundle use the metadata should contain
+   a link to the charmstore bundle or the local path to the bundle.yaml included
+   in the spell.
+3. Metadata for each service showing what container type (lxc/lxd/kvm/baremetal)
    are allowed.
-3. Scripts and metadata about them
+4. Scripts and metadata about them
     - A script that will run periodically after the last commands to deploy and
       set relations are done, and return whether or not the services are ready
       to run the post-processing scripts. (This could check responses of API
@@ -56,36 +79,39 @@ Here's what we need to add to bundles:
 
 ```json
 {
-  "cloud_whitelist": [
-    "aws",
-    "azure"
-  ],
-  "container_types": {
-    "nova-compute": [
-      "KVM",
-      "BareMetal"
-    ]
-  },
-  "required_steps": [{
-    "description": "Add a user",
-    "shortcmd": "juju run-action glance/0 start-image-sync",
-    "script": "scripts/add-user.sh"
-  }],
-  "optional_actions": [{
-    "description": "Run tempest to benchmark your new cloud",
-    "script": "scripts/run-tempest.sh",
-    "additional_input": [{
-      "label": "Number of iterations", "key": "N_ITER", "type": "int", "default": 1
-    }]
-  },
-  {
-    "description": "Add a user",
-    "script": "scripts/add-user.sh",
-    "additional_input": [{
-      "label": "Username", "key": "USERNAME", "type": "text", "default": "ubuntu"
+    "bundle": "~landscape/landscape-dense-maas",
+    "cloud_whitelist": [
+        "aws",
+        "azure"
+    ],
+    "container_types": {
+        "nova-compute": [
+            "KVM",
+            "BareMetal"
+        ]
+    },
+    "required_steps": [{
+        "description": "Add a user",
+        "shortcmd": "juju run-action glance/0 start-image-sync",
+        "script": "scripts/add-user.sh"
+    }],
+    "optional_actions": [
+    {
+        "description": "Run tempest to benchmark your new cloud",
+        "script": "scripts/run-tempest.sh",
+        "additional_input": [{
+            "label": "Number of iterations", "key": "N_ITER", "type": "int", "default": 1
+        }]
     },
     {
-      "label": "Password", "key": "PASSWORD", "type": "password"
-    }]
+        "description": "Add a user",
+        "script": "scripts/add-user.sh",
+        "additional_input": [{
+            "label": "Username", "key": "USERNAME", "type": "text", "default": "ubuntu"
+        },
+        {
+        "label": "Password", "key": "PASSWORD", "type": "password"
+        }]
+    }
 }
 ```
