@@ -79,7 +79,8 @@ Here's what we need to add to bundles:
 
 ```json
 {
-    "bundle": "~landscape/landscape-dense-maas",
+    "spell-name": "tensorflow",
+    "version": 1,
     "cloud_whitelist": [
         "aws",
         "azure"
