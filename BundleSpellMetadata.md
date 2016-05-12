@@ -110,8 +110,9 @@ Here's what we need to add to bundles:
             "label": "Username", "key": "USERNAME", "type": "text", "default": "ubuntu"
         },
         {
-        "label": "Password", "key": "PASSWORD", "type": "password"
+            "label": "Password", "key": "PASSWORD", "type": "password"
         }]
     }
+    ]
 }
 ```
