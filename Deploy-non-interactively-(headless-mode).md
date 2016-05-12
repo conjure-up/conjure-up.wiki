@@ -1,5 +1,3 @@
-# Deploying non-interactively (headless mode)
-
 This is to allow those who do not wish to go through the tutorial based approach of deployment and quickly have the solution up and running. Usually if you've gone through the tutorial approach a couple of times it is under the assumption that you've learned what you need to for the deployment.
 
 # Usage
