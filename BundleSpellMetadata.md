@@ -77,25 +77,25 @@ Here's what we need to add to bundles:
 {
     "spell-name": "tensorflow",
     "version": 1,
-    "cloud_blacklist": [
+    "cloud-blacklist": [
         "maas"
     ],
-    "cloud_whitelist": [
+    "cloud-whitelist": [
         "aws",
         "azure"
     ],
-    "container_types": {
+    "container-types": {
         "nova-compute": [
             "KVM",
             "BareMetal"
         ]
     },
-    "required_steps": [{
+    "required-steps": [{
         "description": "Add a user",
         "shortcmd": "juju run-action glance/0 start-image-sync",
         "script": "scripts/add-user.sh"
     }],
-    "optional_actions": [
+    "optional-actions": [
     {
         "description": "Run tempest to benchmark your new cloud",
         "script": "scripts/run-tempest.sh",
