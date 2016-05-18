@@ -75,6 +75,7 @@ Here's what we need to add to bundles:
 ```json
 {
     "spell-name": "tensorflow",
+    "description": "Deep learning at its finest",
     "version": 1,
     "cloud-blacklist": [
         "maas"
