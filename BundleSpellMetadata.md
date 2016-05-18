@@ -56,7 +56,7 @@ Here's what we need to add to bundles:
           what's going on in the description. If we need to cram a lot into the
           script, maybe we should file a bug to create the appropriate charm
           action.
-    - A set of post-processing scripts that are listed in the metadata file.
+       - A set of post-processing scripts that are listed in the metadata file.
       We'll have a separate script per step, to avoid complicating the scripts.
       They'll each be run just once, after the user hits the appropriate button.
     - A final info-gathering script that returns a JSON/YAML object to the
