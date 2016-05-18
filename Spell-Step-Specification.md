@@ -1,4 +1,4 @@
-Any additional processing that needs to be once the charms are deployed are handled through a mechanism known as **Steps**.
+Any additional processing that needs to be done once the charms are deployed are handled through a mechanism known as **Steps**.
 
 The specification aims to be self documenting and simple to process, an example step:
 
