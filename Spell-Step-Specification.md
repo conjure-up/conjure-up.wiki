@@ -11,6 +11,8 @@ The specification aims to be self documenting and simple to process, an example 
 ```
 #!/bin/bash
 #
+# Title: Keystone Step
+# Required: 1
 # Description: Setup Identity Service
 
 . /usr/share/conjure-up/hooklib/common.sh
