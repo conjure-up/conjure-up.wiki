@@ -17,12 +17,8 @@ The specification aims to be self documenting and simple to process, an example 
 
 . /usr/share/conjure-up/hooklib/common.sh
 
-keystone_status=$(unitStatus keystone 0)
-while [ $keystone_status != "active" ]
-do
-    debug openstack "Waiting on keystone to be active"
-    sleep 3
-done
+while [ $(unitStatus keystone 0) != "active" ]; do sleep 3; done
+exposeResult "Keystone available" 0 "true"
 ```
 
 ## Metadata
