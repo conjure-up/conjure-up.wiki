@@ -30,3 +30,4 @@ The metadata is defined by what's in the toplevel comment section. The following
 - **Title:** - Single line title
 - **Description:** - A short description, can be multiline.
 - **ShortCmd:** - A short command that shows what this step does. This should normally be `juju action` provided by the charm being accessed by this step.
+- **Requred:** - Is this step required? Takes 0 for No and 1 for Yes.
