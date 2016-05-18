@@ -46,8 +46,7 @@ Here's what we need to add to bundles:
       set relations are done, and return whether or not the services are ready
       to run the post-processing scripts. (This could check responses of API
       endpoints, for instance.) This script should not make changes.
-    - A metadata file that describes a set of steps that the user will want to
-      review and fire off one at a time, as they learn about the setup process.
+    - A set of required steps that need to be run. These are defined inside of **conjure/steps** sub-directory. See [Spell Step Specification](Spell-Step-Specification)
         - Ideally these are actions on the charms, but may be some shell script.
           e.g., adding an image to glance or setting up a user for a web
           dashboard.) The script metadata may have a key 'shortcmd' - shortcmd is
@@ -90,11 +89,6 @@ Here's what we need to add to bundles:
             "BareMetal"
         ]
     },
-    "required-steps": [{
-        "description": "Add a user",
-        "shortcmd": "juju run-action glance/0 start-image-sync",
-        "script": "scripts/add-user.sh"
-    }],
     "optional-actions": [
     {
         "description": "Run tempest to benchmark your new cloud",
