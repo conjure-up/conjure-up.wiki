@@ -2,7 +2,7 @@ Any additional processing that needs to be done once the charms are deployed are
 
 Steps will include anything required that needs to be run before a deployment and after the deployment of charms.
 
-There are 2 reserved filenames for handling **pre deployment** and **post bootstrap** events. Those filenames are **00_pre.sh** and **00_post-bootstrap.sh**. If you need to do any modifications to the environment or system create these scripts and place those directives there.
+There is 1 reserved filename for handling **pre deployment**  events. That filename is **00_pre.sh**. If you need to do any modifications to the environment or system create these scripts and place those directives there.
 
 All other steps should be created and executed in order. The naming convention suggested is to name the filenames like **01_step1.sh**, **02_step2.sh**, etc.
 
