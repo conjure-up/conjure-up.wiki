@@ -3,7 +3,7 @@
 There are 2 styles of spells that can be used within conjure-up.
 
 # First Style
-The first is a spell composed of a single bundle and it's related metadata
+The first is a spell composed of a single bundle and its related metadata
 stored as .zip files. These can be hosted on GitHub, BitBucket, or from a
 remote web server where you have a direct link to the spell.
 
