@@ -74,7 +74,6 @@ Here's what we need to add to bundles:
 
 ```json
 {
-    "description": "Description of Bundle Spell",
     "friendly-name": "OpenStack with NovaLXD",
     "cloud-blacklist": [
         "maas"
