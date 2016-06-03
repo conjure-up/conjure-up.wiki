@@ -4,6 +4,8 @@ Steps will include anything required that needs to be run before a deployment an
 
 There is 1 reserved filename for handling **pre deployment**  events. That filename is **00_pre.sh**. If you need to do any modifications to the environment or system create these scripts and place those directives there.
 
+There is 1 reserved filename for handling verification of all applications starting before processing steps can start. That filename is **00_deploy-done.sh**.
+
 All other steps should be created and executed in order. The naming convention suggested is to name the filenames like **01_step1.sh**, **02_step2.sh**, etc.
 
 The specification aims to be self documenting and simple to process, an example step:
