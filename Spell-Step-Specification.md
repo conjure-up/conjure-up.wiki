@@ -28,7 +28,7 @@ The metadata contains information that describes the step and if there is additi
 - **shortcmd:** - (optional) A short command that shows what this step does. This should normally be `juju action` provided by the charm being accessed by this step.
 - **required:** - Is this step required? Typical python boolean values apply.
 - **additional-input**: A list of additional inputs that can be answered during processing of each step, the keys required in each input item
--- **label** - The UI label presented to the user, should be a friendly name like, eg. First Name
--- **key** - Unique key of the input to be referenced during processing
--- **type** - Type of input. Valid inputs: text, boolean, integer
--- **default** - (optional) Default value
+  - **label** - The UI label presented to the user, should be a friendly name like, eg. First Name
+  - **key** - Unique key of the input to be referenced during processing
+  - **type** - Type of input. Valid inputs: text, boolean, integer
+  - **default** - (optional) Default value
