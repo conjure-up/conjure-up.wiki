@@ -1,15 +1,18 @@
-Any additional processing that needs to be done once the charms are deployed are handled through a mechanism known as **Steps**. These steps will reside in a sub-directory  **conjure/steps**.
+For anything that needs to be done after the applications are deployed in order to have a working stack, 
+we recommend breaking up this post-processing into separate individually-understandable steps to help users of your spell learn what is required to get up and going.
+For example, one step in an OpenStack spell would import images into Glance, and another would set up Neutron networks.
 
-Steps will include anything required that needs to be run before a deployment and after the deployment of charms.
+These steps are defined via shell scripts and metadata files in a sub-directory **conjure/steps**.
+The scripts must be named `step-N*.sh` , e.g. **step-01-glance.sh**, **step-02-keystone.sh**, and so on. They will be executed serially in lexicographic order.
 
-There is 1 reserved filename for handling **post bootstrap**  events. That filename is **00_post-bootstrap.sh**. If you need to do any modifications to the environment or system create these scripts and place those directives there.
 
-There is 1 reserved filename for handling verification of all applications starting before processing steps can start. That filename is **00_deploy-done.sh**.
+There are two reserved filenames for handling special events:
 
-All other steps should be created and executed in order. The naming convention suggested is to name the filenames like **step-01_clever-name.sh**, **step-02_anther-clever-name.sh**, etc.
+For **post bootstrap**  events, **00_post-bootstrap.sh** is where to do any modifications to the environment or system before deploying charms.
 
-Steps are generally shell scripts that handle any type of actions that need to be performed after the applications are ready, for example, importing Glance images and setting up Neutron networks so those users can be ready to start using OpenStack.
+**00_deploy-done.sh** is a required script that is run periodically to check if the deployment is complete. This script should check juju unit status as well as higher-level status, such as internal API endpoint responsiveness.
 
+Here's a basic example that just checks juju unit status:
 ```
 #!/bin/bash
 
