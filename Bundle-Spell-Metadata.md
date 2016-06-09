@@ -95,17 +95,6 @@ Here's what we need to add to bundles:
         "additional-input": [{
             "label": "Number of iterations", "key": "N_ITER", "type": "int", "default": 1
         }]
-    },
-    {
-        "description": "Add a user",
-        "script": "scripts/add-user.sh",
-        "additional-input": [{
-            "label": "Username", "key": "USERNAME", "type": "text", "default": "ubuntu"
-        },
-        {
-            "label": "Password", "key": "PASSWORD", "type": "password"
-        }]
-    }
-    ]
+    }]
 }
 ```
