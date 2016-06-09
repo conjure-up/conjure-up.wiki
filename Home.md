@@ -14,7 +14,7 @@ We plan to support 'conjure-enabled' Juju bundles on the Charm Store, github, bi
 
 This will involve adding a directory with conjure metadata to the bundle pushed to the charm store or VCS.
 
-Look, here's a page for the design of that metadata: [[BundleSpellMetadata]]
+Look, here's a page for the design of that metadata: [[Bundle Spell Metadata]]
 
 ## Examples of using conjure-up with charm store support
 
