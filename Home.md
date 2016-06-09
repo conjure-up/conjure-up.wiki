@@ -23,7 +23,7 @@ conjure-up will have a list of special-cased spells it expects to find packages 
 
 `conjure-up openstack`
 
-This looks in `/usr/share/openstack/` for a spell directory, which will have been installed by the openstack package we curate. If it's not found, it will try to install that package.
+This looks in `/usr/share/openstack/` for additional configs and system level items it may need to function properly. This is the only way to get things configured with a privileged account, eg. adding a network bridge. 
 
 ### non-packaged spell names and search terms
 
@@ -43,7 +43,7 @@ or
 
 The search will find all bundles that are marked in their metadata as being conjure-up-enabled, and that also have the 'deep-learning' spell name in their metadata -- this is not tags, it'll be a conjure-up specific set of fields in the charm store extra-info metadata.
 
-Every conjure-up-enabled bundle that has `spell-name=deep-learning` will be displayed in the UI as 'variants' of the `deep-learning spell`. There will be no explicit charm store entity called `deep-learning`.
+Every conjure-up-enabled bundle that has `tag=conjure-deep-learning` will be displayed in the UI as 'variants' of the `deep-learning spell`. There will be no explicit charm store entity called `deep-learning`.
 
 ### specific bundles using charm store IDs or arbitrary zip files
 
