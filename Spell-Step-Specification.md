@@ -32,3 +32,19 @@ The metadata contains information that describes the step and if there is additi
   - **key** - Unique key of the input to be referenced during processing
   - **type** - Type of input. Valid inputs: text, boolean, integer
   - **default** - (optional) Default value
+
+## Example
+
+```yaml
+title: Add user
+description: Add a user
+shortcmd: juju action do punt cat
+additional-input:
+ - "label": "Username"
+   "key": "USERNAME"
+   "type": "text"
+   "default": "ubuntu"
+ - "label": "Password"
+   "key": "PASSWORD"
+   "type": "password"
+```
