@@ -12,11 +12,8 @@ azure-china  azure       chinaeast, chinanorth
 cloudsigma   cloudsigma  hnl, mia, sjc, wdc, zrh
 google       gce         us-east1, us-central1, europe-west1, asia-east1
 joyent       joyent      eu-ams-1, us-sw-1, us-east-1, us-east-2, us-east-3, us-west-1
-lxd          lxd         localhost
-maas         maas        
-manual       manual      
-rackspace    rackspace   DFW, ORD, IAD, LON, SYD, HKG
-
+rackspace    rackspace   dfw, ord, iad, lon, syd, hkg
+localhost    lxd         localhost
 ```
 
 ## Supported AuthTypes
