@@ -33,7 +33,7 @@ The metadata contains information that describes the step and if there is additi
 - **additional-input**: A list of additional inputs that can be answered during processing of each step, the keys required in each input item
   - **label** - The UI label presented to the user, should be a friendly name like, eg. First Name
   - **key** - Unique key of the input to be referenced during processing
-  - **type** - Type of input. Valid inputs: text, boolean, integer
+  - **type** - Type of input. Valid inputs: text, boolean, integer, password
   - **default** - (optional) Default value
 
 ## Example
