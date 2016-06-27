@@ -95,6 +95,7 @@ Here's what we need to add to bundles:
         "additional-input": [{
             "label": "Number of iterations", "key": "N_ITER", "type": "int", "default": 1
         }]
-    }]
+    }],
+    "packages": ["openstack"]
 }
 ```
