@@ -96,6 +96,7 @@ Here's what we need to add to bundles:
             "label": "Number of iterations", "key": "N_ITER", "type": "int", "default": 1
         }]
     }],
-    "packages": ["openstack"]
+    "packages": ["openstack"],
+    "options-whitelist": ["br-ext"]
 }
 ```
