@@ -97,6 +97,6 @@ Here's what we need to add to bundles:
         }]
     }],
     "packages": ["openstack"],
-    "options-whitelist": ["br-ext"]
+    "options-whitelist": {"neutron-gateway": ["br-ext"]}
 }
 ```
