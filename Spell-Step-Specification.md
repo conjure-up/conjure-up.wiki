@@ -3,23 +3,27 @@ we recommend breaking up this post-processing into separate individually-underst
 For example, one step in an OpenStack spell would import images into Glance, and another would set up Neutron networks.
 
 These steps are defined via shell scripts and metadata files in a sub-directory **conjure/steps**.
-The scripts must be named `step-N*.sh` , e.g. **step-01-glance.sh**, **step-02-keystone.sh**, and so on. They will be executed serially in lexicographic order.
+The scripts must be named `step-N*` , e.g. **step-01-glance**, **step-02-keystone**, and so on. They will be executed serially in lexicographic order.
 
 
 There are two reserved filenames for handling special events:
 
-For **post bootstrap**  events, **00_post-bootstrap.sh** is where to do any modifications to the environment or system before deploying charms.
+For **post bootstrap**  events, **00_post-bootstrap** is where to do any modifications to the environment or system before deploying charms.
 
-**00_deploy-done.sh** is a required script that is run periodically to check if the deployment is complete. This script should check juju unit status as well as higher-level status, such as internal API endpoint responsiveness.
+**00_deploy-done** is a required script that is run periodically to check if the deployment is complete. This script should check juju unit status as well as higher-level status, such as internal API endpoint responsiveness.
 
 Here's a basic example that just checks juju unit status:
 ```
 #!/bin/bash
+set -eu
 
-. /usr/share/conjure-up/hooklib/common.sh
+. $CONJURE_UP_SPELLSDIR/sdk/common.sh
 
-while [ $(unitStatus keystone 0) != "active" ]; do sleep 3; done
-exposeResult "Keystone available" 0 "true"
+if ! juju wait -wm $JUJU_CONTROLLER:$JUJU_MODEL; then
+    exposeResult "Applications did not start successfully" 1 "false"
+fi
+
+exposeResult "Applications Ready" 0 "true"
 ```
 
 ## Step Metadata
