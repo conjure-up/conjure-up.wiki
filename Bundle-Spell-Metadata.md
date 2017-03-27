@@ -17,4 +17,5 @@ options-whitelist:
   - ext-port
   nova-compute:
   - virt-type
+suggested_model_name: 'controller'
 ```
