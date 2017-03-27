@@ -6,4 +6,4 @@ Conjure-up lets you summon up a big-software stack as a “spell” - a model of
 
 These are bugs reported against Juju that are affecting this project:
 
-https://bugs.launchpad.net/juju-core/+bugs?field.tag=conjure
+https://bugs.launchpad.net/juju/+bugs?field.tag=conjure
