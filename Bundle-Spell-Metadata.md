@@ -19,10 +19,8 @@ options-whitelist:
   - virt-type
 suggested-model: controller
 bundle-name: openstack-novalxd
-bundle-channel: edge
 ```
 
 ## Key Descriptions
 
 **bundle-name**: Is the name of the bundle you wish to deploy (ie canonical-kubernetes)
-**bundle-channel**: The charm channel to pull from, defaults to stable
