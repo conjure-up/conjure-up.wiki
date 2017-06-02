@@ -50,7 +50,7 @@ title: Add user
 description: Add a user
 shortcmd: juju action do punt cat
 viewable: True
-result-key: addUserResult
+result-key: add-user-result
 additional-input:
  - "label": "Username"
    "key": "USERNAME"
