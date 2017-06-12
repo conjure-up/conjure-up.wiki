@@ -36,7 +36,6 @@ The metadata contains information that describes the step and if there is additi
 - **required:** - (bool) Is this step required? Typical python boolean values apply.
 - **sudo:** - (bool) Does this step require sudo support?
 - **viewable:** - (bool) Is this step viewable in the UI? Must be set in order to be presented during processing step phase and for allowing users to enter input.
-- **result-key:** - The key for conjure-up to access when determining the result of a step.
 - **additional-input**: A list of additional inputs that can be answered during processing of each step, the keys required in each input item
   - **label** - The UI label presented to the user, should be a friendly name like, eg. First Name
   - **key** - Unique key of the input to be referenced during processing
@@ -50,7 +49,6 @@ title: Add user
 description: Add a user
 shortcmd: juju action do punt cat
 viewable: True
-result-key: add-user-result
 additional-input:
  - "label": "Username"
    "key": "USERNAME"
