@@ -73,14 +73,14 @@ redis-cli set "conjure-up.$CONJURE_UP_SPELL.$CONJURE_UP_STEP.result" "Location o
 
 ### Communicating with other steps
 
-In the previous example where we download kubectl and you want to tell the next step the location of that binary in **step-02_cluster-info** you would run:
+Communicating can be handled in any way the author sees fits, however, we do recommend the following pattern:
+
+***conjure-up.$CONJURE_UP_SPELL.step-result-key**
+
+This is to allow namespacing of your keys you wish to retrieve from redis in other steps.
 
 ```
-redis-cli get "conjure-up.$CONJURE_UP_SPELL.step-01_get-kubectl.result"
-
-# OR
-
-redis-cli get "conjure-up.kubernetes-core.step-01_get-kubectl.result"
+redis-cli get "conjure-up.kubernetes-core.kubectl_location_path"
 ```
 
 Spell authors will already know what those step filenames are and what they do so it's just a matter of hardcoding in those values when retrieving results from the redis backend.
