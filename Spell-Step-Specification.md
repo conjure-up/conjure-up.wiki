@@ -75,7 +75,7 @@ redis-cli set "conjure-up.$CONJURE_UP_SPELL.$CONJURE_UP_STEP.result" "Location o
 
 Communicating can be handled in any way the author sees fits, however, we do recommend the following pattern:
 
-***conjure-up.$CONJURE_UP_SPELL.step-result-key**
+**conjure-up.$CONJURE_UP_SPELL.step-result-key**
 
 This is to allow namespacing of your keys you wish to retrieve from redis in other steps.
 
