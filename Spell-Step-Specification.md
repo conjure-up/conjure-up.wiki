@@ -61,7 +61,7 @@ additional-input:
 
 ## Storing step results
 
-Each step is connected to a redis backend that is organized by the following step pattern: `conjure-up.$CONJURE_UP_SPELL.$CONJURE_UP_STEP.result`
+Each step is connected to a sqlite backend that is organized by the following step pattern: `conjure-up.$CONJURE_UP_SPELL.$CONJURE_UP_STEP.result`
 
 For example, if you deployed `conjure-up kubernetes-core` and on the step to download **kubectl** which is in step file **step-01_get-kubectl** then in order to store the result of that step you would run:
 
@@ -77,10 +77,10 @@ Communicating can be handled in any way the author sees fits, however, we do rec
 
 **conjure-up.$CONJURE_UP_SPELL.step-result-key**
 
-This is to allow namespacing of your keys you wish to retrieve from redis in other steps.
+This is to allow namespacing of your keys you wish to retrieve from sqlite in other steps.
 
 ```
 kv-cli get "conjure-up.kubernetes-core.kubectl_location_path"
 ```
 
-Spell authors will already know what those step filenames are and what they do so it's just a matter of hardcoding in those values when retrieving results from the redis backend.
+Spell authors will already know what those step filenames are and what they do so it's just a matter of hardcoding in those values when retrieving results from the sqlite backend.
