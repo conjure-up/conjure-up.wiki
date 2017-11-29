@@ -66,7 +66,7 @@ Each step is connected to a redis backend that is organized by the following ste
 For example, if you deployed `conjure-up kubernetes-core` and on the step to download **kubectl** which is in step file **step-01_get-kubectl** then in order to store the result of that step you would run:
 
 ```
-redis-cli set "conjure-up.$CONJURE_UP_SPELL.$CONJURE_UP_STEP.result" "Location of kubectl is ~/bin/kubectl"
+kv-cli set "conjure-up.$CONJURE_UP_SPELL.$CONJURE_UP_STEP.result" "Location of kubectl is ~/bin/kubectl"
 ```
 
 **conjure-up** will already know how to retrieve this and process that result.
@@ -80,7 +80,7 @@ Communicating can be handled in any way the author sees fits, however, we do rec
 This is to allow namespacing of your keys you wish to retrieve from redis in other steps.
 
 ```
-redis-cli get "conjure-up.kubernetes-core.kubectl_location_path"
+kv-cli get "conjure-up.kubernetes-core.kubectl_location_path"
 ```
 
 Spell authors will already know what those step filenames are and what they do so it's just a matter of hardcoding in those values when retrieving results from the redis backend.
