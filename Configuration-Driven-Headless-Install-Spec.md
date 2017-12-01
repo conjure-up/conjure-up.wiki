@@ -21,9 +21,10 @@ providers:
 
 spells:
  canonical-kubernetes:
-   addons.helm:
-     install: true
-     version: "2.6.0"
+   addons:
+     helm:
+       install: true
+       version: "2.6.0"
    steps:
      01_select-network:
        networkplugin: "calico"
