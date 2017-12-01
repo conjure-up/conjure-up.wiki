@@ -1,6 +1,9 @@
 Running headless installs with a YAML configuration to gain more control over your deployments.
 
 ```yaml
+http_proxy: http://localhost:5252
+https_proxy: http://localhost:5252
+
 providers:
   ec2:
     controller: "test-aws-controller"
