@@ -11,10 +11,10 @@ Running headless installs with a TOML configuration to gain more control over yo
   "lxd-storage-pool" = "my-zfs-pool"
 
 [spells]
-  [spells.canonical-kubernetes]
-  addons = ["helm"]
+   [spells.canonical-kubernetes]
+   addons = ["helm"]
    [spells.canonical-kubernetes.addons.helm]
    version = "2.6.0"
-  [spells.canonical-kubernetes.steps.01_select-network]
-  networkplugin = "calico"
+   [spells.canonical-kubernetes.steps.01_select-network]
+   networkplugin = "calico"
 ```
