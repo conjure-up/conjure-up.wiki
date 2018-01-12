@@ -2,6 +2,7 @@ This page documents the general guidelines on how UI elements in conjure-up shou
 
 * `q` or `Q`: If not in a text entry field, these will quit conjure-up.
 * `R`: If not in a text entry field, refresh the display (mostly for debugging).
+* `meta s` (a.k.a. `alt s`): Switch between the button bar and the main window input area.
 * `tab`: This should switch to the next field.  If there are no more fields, it will change focus to the button bar at the bottom of the screen.
 * `shift tab`: This should switch to the previous field.  If on the first field, it should move to the button bar at the bottom.  If on the button bar, it should move to the last field.
 * `down arrow`: This should move to the next line of a multi-line field, or the next field of a multi-field form.  If there are no more lines or fields, it should do nothing.
